@@ -4,11 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <title>To-Do List</title>
-    <!-- Подключаем ваш CSS-файл через статику Django -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="bg-light">
-    <!-- Весь остальной код навигации и контента остается без изменений -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="{% url 'index' %}">To-Do List</a>

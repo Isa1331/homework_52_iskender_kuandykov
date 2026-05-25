@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from articles.models import Task
+from tasks.models import Task
 
 # Register your models here.
 
