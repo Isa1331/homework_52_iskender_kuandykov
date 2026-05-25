@@ -2,16 +2,21 @@ from django.db import models
 
 # Create your models here.
 
-class Article(models.Model):
-    title = models.CharField(max_length=200, null=False, blank=False, verbose_name="Заголовок")
-    content = models.TextField(max_length=5000, null=True, blank=True, verbose_name="Описание")
-    author = models.CharField(max_length=100, null=False, blank=False, verbose_name="Автор")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="дата создания")
-    updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата редактирования")
+STATUS_CHOICES = [
+    ('new', 'Новая'),
+    ('in_progress', 'В процессе'),
+    ('done', 'Сделано')
+]
+
+class Task(models.Model):
+    description = models.TextField(max_length=2000, null=False, blank=False, verbose_name="Описание")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', null=False, blank=False, verbose_name="Статус")
+    due_date = models.DateField(null=True, blank=True, default=None, verbose_name="Дата выполнения")
 
     def __str__(self):
-        return self.title
+        return f"{self.description[:30]}..."
 
     class Meta:
-        db_table = "Статья"
-        verbose_name = "Статья"
+        db_table = "Задача"
+        verbose_name = "Задача"
+        verbose_name_plural = "Задачи"
