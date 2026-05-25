@@ -1,5 +1,5 @@
 from django import forms
-from articles.models import Task, STATUS_CHOICES
+from tasks.models import Task, STATUS_CHOICES
 
 class TaskForm(forms.ModelForm):
     status = forms.ChoiceField(

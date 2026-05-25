@@ -1,20 +1,20 @@
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect, get_object_or_404
 
-from articles.models import Task
-from articles.forms import TaskForm
+from tasks.models import Task
+from tasks.forms import TaskForm
 from datetime import datetime
 
 
 def index_view(request):
     tasks = Task.objects.all().order_by('-id')
-    return render(request, 'index.html', {'tasks': tasks})
+    return render(request, 'tasks/index.html', {'tasks': tasks})
 
 
 def task_create_view(request):
     if request.method == 'GET':
         form = TaskForm()
-        return render(request, 'task_create.html', {'form': form})
+        return render(request, 'tasks/task_create.html', {'form': form})
 
     form = TaskForm(request.POST)
     if form.is_valid():
@@ -33,7 +33,7 @@ def task_create_view(request):
         task.save()
         return redirect('index')
 
-    return render(request, 'task_create.html', {'form': form})
+    return render(request, 'tasks/task_create.html', {'form': form})
 
 
 def task_delete_view(request, pk):

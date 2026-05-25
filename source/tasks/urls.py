@@ -1,6 +1,6 @@
 from django.urls import path
 
-from articles.views import index_view, task_create_view, task_delete_view
+from tasks.views import index_view, task_create_view, task_delete_view
 
 urlpatterns = [
     path('', index_view, name='index'),
