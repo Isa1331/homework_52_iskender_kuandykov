@@ -1,17 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}To-Do List{% endblock %}</title>
-    <link href="https://cloudflare.com" rel="stylesheet">
+    <title>To-Do List</title>
+    <!-- Подключаем ваш CSS-файл через статику Django -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="bg-light">
+    <!-- Весь остальной код навигации и контента остается без изменений -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="{% url 'index' %}">To-Do List</a>
-            <div class="navbar-nav">
-                <a class="nav-link btn btn-primary text-white px-3" href="{% url 'task_create' %}">+ Добавить задачу</a>
-            </div>
         </div>
     </nav>
     <div class="container">
